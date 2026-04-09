@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Welcome — Private Estate Gathering</title>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:root{--gold:#c9a96e;--gold-light:#e2d1a8;--dark:#1a1a1a;--darker:#111;--cream:#faf6f0;--text:#3a3a3a;--subtle:#8a8a8a;--success:#4a7c59;--error:#a94442;--radius:8px}html{font-size:16px}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--darker);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.25rem}.card{background:var(--cream);width:100%;max-width:420px;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);position:relative;z-index:1}.card::before{content:"";display:block;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.header{text-align:center;padding:2.5rem 2rem 1.5rem;border-bottom:1px solid rgba(201,169,110,.2)}.logo{width:48px;height:48px;margin:0 auto 1.2rem;position:relative}.logo .trunk{width:6px;height:12px;background:var(--gold);position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-radius:0 0 2px 2px}.logo .t1,.logo .t2,.logo .t3{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:solid transparent;border-right:solid transparent;border-bottom:solid var(--gold)}.logo .t1{bottom:30px;border-left-width:10px;border-right-width:10px;border-bottom-width:16px}.logo .t2{bottom:22px;border-left-width:14px;border-right-width:14px;border-bottom-width:16px}.logo .t3{bottom:12px;border-left-width:18px;border-right-width:18px;border-bottom-width:18px}.header h1{font-size:1.15rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dark);margin-bottom:.35rem}.header p{font-size:.82rem;color:var(--subtle);letter-spacing:.04em}.body{padding:1.8rem 2rem 2rem}.welcome-msg{font-size:.88rem;color:var(--text);text-align:center;line-height:1.55;margin-bottom:1.6rem}.field{margin-bottom:1.2rem}.field label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);margin-bottom:.45rem}.field input{width:100%;padding:.7rem .9rem;font-size:.95rem;border:1.5px solid #d5d0c8;border-radius:var(--radius);background:#fff;color:var(--dark);transition:border-color .2s,box-shadow .2s;outline:none;-webkit-appearance:none}.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.18)}.field input::placeholder{color:#c0bbb2}.field .hint{font-size:.7rem;color:var(--subtle);margin-top:.3rem}.field.error input{border-color:var(--error)}.field .err-msg{font-size:.72rem;color:var(--error);margin-top:.3rem;display:none}.field.error .err-msg{display:block}.btn{display:block;width:100%;padding:.8rem;font-size:.88rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--gold);border:none;border-radius:var(--radius);cursor:pointer;transition:background .2s,transform .1s;margin-top:.4rem;-webkit-appearance:none}.btn:hover{background:#b89555}.btn:active{transform:scale(.985)}.btn:disabled{background:#ccc;cursor:not-allowed}.success-view{display:none;text-align:center;padding:2.5rem 2rem 2.8rem}.success-view .check{width:56px;height:56px;border-radius:50%;background:var(--success);margin:0 auto 1.2rem;display:flex;align-items:center;justify-content:center}.success-view .check svg{width:28px;height:28px}.success-view h2{font-size:1.1rem;font-weight:600;color:var(--dark);margin-bottom:.5rem}.success-view p{font-size:.85rem;color:var(--subtle);line-height:1.5}.footer{text-align:center;padding:0 2rem 1.5rem;font-size:.68rem;color:var(--subtle);letter-spacing:.03em}body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 15% 25%,rgba(201,169,110,.06) 0,transparent 50%),radial-gradient(circle at 85% 75%,rgba(201,169,110,.04) 0,transparent 50%);pointer-events:none;z-index:0}.spinner{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}@keyframes spin{to{transform:rotate(360deg)}}</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Form View -->
+  <div id="formView">
+    <div class="header">
+      <div class="logo">
+        <div class="trunk"></div>
+        <div class="t1"></div>
+        <div class="t2"></div>
+        <div class="t3"></div>
+      </div>
+      <h1>Private Estate Gathering</h1>
+      <p>Guest Registration</p>
+    </div>
+
+    <div class="body">
+      <p class="welcome-msg">
+        Welcome to the retreat. Please enter your details below
+        to register and be entered into our exclusive prize drawing.
+      </p>
+
+      <form id="regForm" autocomplete="off">
+        <div class="field" id="emailField">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="your@email.com" required>
+          <div class="err-msg">Please enter a valid email address</div>
+        </div>
+
+        <div class="field" id="pinField">
+          <label for="pin">Invitation PIN</label>
+          <input type="text" id="pin" name="pin"
+                 placeholder="Enter your unique PIN"
+                 pattern="[A-Za-z0-9\-]+"
+                 required>
+          <div class="hint">Located on your printed invitation</div>
+          <div class="err-msg">Please enter your invitation PIN</div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">
+          Register &amp; Enter Drawing
+        </button>
+      </form>
+    </div>
+
+    <div class="footer">
+      Your information is collected solely for the prize drawing.
+    </div>
+  </div>
+
+  <!-- Success View -->
+  <div class="success-view" id="successView">
+    <div class="check">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h2>You're All Set</h2>
+    <p>Thank you for registering. You've been entered into the
+       prize drawing. Enjoy the retreat!</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var form     = document.getElementById('regForm');
+  var emailF   = document.getElementById('emailField');
+  var pinF     = document.getElementById('pinField');
+  var emailIn  = document.getElementById('email');
+  var pinIn    = document.getElementById('pin');
+  var btn      = document.getElementById('submitBtn');
+  var formView = document.getElementById('formView');
+  var succView = document.getElementById('successView');
+
+  function validEmail(e){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  }
+
+  function clearErr(field){ field.classList.remove('error'); }
+
+  emailIn.addEventListener('input', function(){ clearErr(emailF); });
+  pinIn.addEventListener('input',   function(){ clearErr(pinF);   });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+
+    if(!validEmail(emailIn.value.trim())){
+      emailF.classList.add('error'); ok = false;
+    }
+    if(!pinIn.value.trim()){
+      pinF.classList.add('error'); ok = false;
+    }
+    if(!ok) return;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Registering…';
+
+    /* Build the POST body the portal firmware expects.
+       Most Flipper captive-portal apps (Evil Portal, etc.) read
+       standard form-encoded POST data and append it to a log file
+       on the SD card. We send as form data for maximum compatibility. */
+    var data = new URLSearchParams();
+    data.append('email', emailIn.value.trim());
+    data.append('pin',   pinIn.value.trim());
+
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/register', true);
+    xhr.setRequestHeader('Content-Type','application/x-www-form-urlencoded');
+    xhr.timeout = 5000;
+
+    xhr.onload = xhr.onerror = xhr.ontimeout = function(){
+      /* Always show success — the portal may not send a real response,
+         and we don't want guests stuck on an error screen. */
+      formView.style.display = 'none';
+      succView.style.display = 'block';
+    };
+
+    xhr.send(data.toString());
+  });
+})();
+</script>
+</body>
+</html>

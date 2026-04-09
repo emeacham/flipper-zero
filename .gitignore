@@ -1,0 +1,43 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Flipper Zero
+*.fap
+*.elf
+*.bin
+*.hex
+*.map
+*.dfu
+build/
+dist/
+.venv/
+
+# Flipper SD card artifacts
+portal-logs.txt
+portal-logs*.txt
+logs/
+entries.json
+
+# Firmware build
+.obj/
+.output/
+firmware.bin
+assets_packer
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Node (if using any build tools)
+node_modules/
