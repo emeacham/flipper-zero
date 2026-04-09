@@ -2,7 +2,17 @@
 
 A self-contained captive portal for the Flipper Zero WiFi Dev Board (ESP32). When guests connect to the Flipper's WiFi access point, this page appears automatically, collecting their email and invitation PIN for a prize drawing.
 
-Built for a private cabin retreat with no internet — the Flipper handles everything locally.
+Built for a private cabin retreat with limited connectivity. Works fully offline (SD card logging) or with real-time forwarding to a web server when an upstream network is available.
+
+---
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `index.html` | The captive portal page served by the ESP32 |
+| `ap.config.txt` | Evil Portal config for AP+STA mode and webhook forwarding |
+| `server.py` | Python web server that receives and stores registrations in real time |
 
 ---
 
@@ -86,6 +96,98 @@ Most portal apps let you set the WiFi network name (SSID). Choose something your
 - `Cabin WiFi`
 - `Event Registration`
 - `Guest Network`
+
+---
+
+## Real-Time Data Forwarding (Optional)
+
+Instead of waiting until after the event to pull the SD card, you can forward registrations to a web server in real time. This requires the ESP32 to run in **AP+STA mode** — it serves the captive portal to guests (AP) while connected to an upstream network (STA) for data forwarding.
+
+### How It Works
+
+```
+Guest Phone ──WiFi──▶ ESP32 (Access Point) ──WiFi──▶ Upstream Network
+                        │                                  │
+                        │  POST /register                  │
+                        ▼                                  ▼
+                    SD Card log              Laptop running server.py
+                    (backup)                 saves to entries.json
+```
+
+### Setup
+
+#### 1. Configure the upstream network
+
+Edit `ap.config.txt` with your upstream WiFi credentials and your laptop's IP:
+
+```
+STA_SSID=YourHotspotName
+STA_PASSWORD=YourHotspotPassword
+WEBHOOK_URL=http://192.168.4.100:8080/register
+```
+
+Copy it to the Flipper SD card:
+
+```
+SD Card/
+└── apps_data/
+    └── evil_portal/
+        ├── index.html
+        └── ap.config.txt
+```
+
+The upstream network can be a **phone hotspot**, a **travel router**, or any local WiFi — it does not need internet access, just LAN connectivity between the ESP32 and your laptop.
+
+#### 2. Start the receiving server
+
+On your laptop (connected to the same upstream network):
+
+```bash
+python3 server.py
+```
+
+Options:
+
+```
+--port 8080          # default port
+--out entries.json   # output file (default: entries.json)
+--host 0.0.0.0      # bind address (default: all interfaces)
+```
+
+#### 3. Find your laptop's IP
+
+```bash
+# macOS
+ifconfig | grep "inet " | grep -v 127.0.0.1
+
+# Linux
+ip addr | grep "inet " | grep -v 127.0.0.1
+```
+
+Put this IP in `ap.config.txt` as the `WEBHOOK_URL` host.
+
+### Server Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/register` | POST | Receives form data from the ESP32 webhook |
+| `/status` | GET | Returns server status and entry count |
+| `/entries` | GET | Returns all collected entries as JSON |
+
+### Monitoring
+
+While the server runs, each registration prints to your terminal:
+
+```
+  [  1] 2026-04-08T18:30:12+00:00  alice@example.com  PIN=INV-0042
+  [  2] 2026-04-08T18:31:45+00:00  bob@example.com    PIN=INV-0117
+```
+
+Hit `http://<your-ip>:8080/entries` from any browser on the network to see all entries as JSON.
+
+### Offline Fallback
+
+The ESP32 always logs to the SD card regardless of whether the webhook succeeds. If the upstream network drops or the server goes down, no data is lost — the SD card is the source of truth, and the server is a convenience layer.
 
 ---
 
