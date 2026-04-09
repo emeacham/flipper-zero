@@ -13,6 +13,7 @@ Built for a private cabin retreat with limited connectivity. Works fully offline
 | `index.html` | The captive portal page served by the ESP32 |
 | `ap.config.txt` | Evil Portal config for AP+STA mode and webhook forwarding |
 | `server.py` | Python web server that receives and stores registrations in real time |
+| `PREREQUISITES.md` | Hardware, firmware, and software requirements |
 
 ---
 
